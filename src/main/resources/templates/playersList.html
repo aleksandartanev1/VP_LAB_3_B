@@ -38,9 +38,10 @@
     <h1>Select the Player to add to the Team</h1>
 </header>
 <!-- Display the errorMessage here (only if it exists), using the "error" class -->
+<div class="error" th:if="${hasError}" th:text="${errorMessage}"></div>
 <section>
     <h2>Select player:</h2>
-    <form action="/teamDetails" method="POST">
+    <form th:action="${(basePath ?: '') + '/teamDetails'}" method="POST">
         <input type="hidden" name="teamId" th:value="${team.id}">
         <div th:each="p : ${players}">
             <input type="radio" name="playerId" th:value="${p.playerId}">
@@ -55,6 +56,7 @@
         <tr><td><b>Team ID</b></td><td th:text="${team.id}"></td></tr>
         <tr><td><b>Team Name</b></td><td th:text="${team.name}"></td></tr>
         <tr><td><b>City</b></td><td th:text="${team.city}"></td></tr>
+        <tr><td><b>League</b></td><td th:text="${team.league?.name}"></td></tr>
     </table>
 </aside>
 </body>

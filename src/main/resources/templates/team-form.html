@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title th:text="${team != null} ? 'Edit team' : 'Add team'">Team form</title>
+    <style type="text/css">
+        body {
+            width: 800px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 300px;
+            padding: 5px;
+        }
+        button {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1 th:text="${team != null} ? 'Edit team' : 'Add new team'"></h1>
+</header>
+<main>
+    <!-- when editing, the form is sent to /teams/edit/{id}; when adding, to /teams/add -->
+    <form th:action="${team != null} ? @{/teams/edit/{id}(id=${team.id})} : @{/teams/add}" method="POST">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" th:value="${team?.name}" required>
+
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" th:value="${team?.city}" required>
+
+        <label for="leagueId">League</label>
+        <select id="leagueId" name="leagueId" required>
+            <option th:each="league : ${leagues}"
+                    th:value="${league.id}"
+                    th:text="${league.name}"
+                    th:selected="${team != null && team.league != null && team.league.id == league.id}"></option>
+        </select>
+
+        <br/>
+        <button type="submit">Submit</button>
+        <a href="/teams">Back to teams</a>
+    </form>
+</main>
+</body>
+</html>

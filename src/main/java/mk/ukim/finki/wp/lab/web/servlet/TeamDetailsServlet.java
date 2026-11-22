@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-@WebServlet(name = "TeamDetailsServlet", urlPatterns = "/teamDetails")
+@WebServlet(name = "TeamDetailsServlet", urlPatterns = "/servlet/teamDetails")
 public class TeamDetailsServlet extends HttpServlet {
 
     private final TeamService teamService;
@@ -33,7 +33,7 @@ public class TeamDetailsServlet extends HttpServlet {
         try {
             team = teamService.findById(Long.parseLong(req.getParameter("teamId")));
         } catch (IllegalArgumentException e) {
-            resp.sendRedirect("/teams");
+            resp.sendRedirect("/servlet/teams");
             return;
         }
 
@@ -42,6 +42,7 @@ public class TeamDetailsServlet extends HttpServlet {
                 .buildExchange(req, resp);
         WebContext context = new WebContext(exchange);
         context.setVariable("team", team);
+        context.setVariable("basePath", "/servlet");
         springTemplateEngine.process("teamDetails.html", context, resp.getWriter());
     }
 
@@ -51,10 +52,10 @@ public class TeamDetailsServlet extends HttpServlet {
         String playerId = req.getParameter("playerId");
         try {
             teamService.addPlayerToTeam(Long.parseLong(teamId), playerId);
-            resp.sendRedirect("/teamDetails?teamId=" + teamId);
+            resp.sendRedirect("/servlet/teamDetails?teamId=" + teamId);
         } catch (IllegalArgumentException e) {
             String message = URLEncoder.encode(String.valueOf(e.getMessage()), StandardCharsets.UTF_8);
-            resp.sendRedirect("/players?teamId=" + teamId + "&errorMessage=" + message);
+            resp.sendRedirect("/servlet/players?teamId=" + teamId + "&errorMessage=" + message);
         }
     }
 }

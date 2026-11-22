@@ -17,7 +17,7 @@ import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(name = "TeamListServlet", urlPatterns = "/teams")
+@WebServlet(name = "TeamListServlet", urlPatterns = "/servlet/teams")
 public class TeamListServlet extends HttpServlet {
 
     private final TeamService teamService;
@@ -38,6 +38,7 @@ public class TeamListServlet extends HttpServlet {
         WebContext context = new WebContext(webExchange);
         List<Team> teams = teamService.listTeams();
         context.setVariable("teams", teams);
+        context.setVariable("basePath", "/servlet");
         templateengine.process("listTeams.html", context, resp.getWriter());
 
     }

@@ -9,6 +9,5 @@ public interface TeamRepository {
     List<Team> findall();
     Optional<Team> findById(Long id);
     Team save(Team team);
-
-
+    void deleteById(Long id);
 }
