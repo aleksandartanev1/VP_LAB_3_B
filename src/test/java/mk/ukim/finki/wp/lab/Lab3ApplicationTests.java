@@ -2,9 +2,11 @@ package mk.ukim.finki.wp.lab;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
-class Lab1BApplicationTests {
+@ActiveProfiles("dev")
+class Lab3ApplicationTests {
 
     @Test
     void contextLoads() {

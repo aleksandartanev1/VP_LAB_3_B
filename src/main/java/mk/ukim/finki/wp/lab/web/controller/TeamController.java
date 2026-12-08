@@ -30,12 +30,21 @@ public class TeamController {
     }
 
     @GetMapping("/teams")
-    public String getTeamsPage(@RequestParam(required = false) String errorMessage, Model model) {
+    public String getTeamsPage(@RequestParam(required = false) String errorMessage,
+                               @RequestParam(required = false) Long leagueId,
+                               Model model) {
         if (errorMessage != null && !errorMessage.isEmpty()) {
             model.addAttribute("hasError", true);
             model.addAttribute("errorMessage", errorMessage);
         }
-        model.addAttribute("teams", teamService.listTeams());
+        // if a league is chosen, show only its teams
+        if (leagueId != null) {
+            model.addAttribute("teams", teamService.findAllByLeague(leagueId));
+        } else {
+            model.addAttribute("teams", teamService.listTeams());
+        }
+        model.addAttribute("leagues", leagueService.listLeagues());
+        model.addAttribute("selectedLeagueId", leagueId);
         return "listTeams";
     }
 

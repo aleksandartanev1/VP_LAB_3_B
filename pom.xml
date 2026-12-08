@@ -11,8 +11,8 @@
     <groupId>mk.ukim.finki.wp</groupId>
     <artifactId>lab</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>lab1_b</name>
-    <description>lab1_b</description>
+    <name>lab3</name>
+    <description>lab3</description>
     <url/>
     <licenses>
         <license/>
@@ -37,6 +37,25 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-h2console</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
         </dependency>
 
         <dependency>
@@ -97,6 +116,10 @@
                         </configuration>
                     </execution>
                 </executions>
+                <configuration>
+                    <source>10</source>
+                    <target>10</target>
+                </configuration>
             </plugin>
         </plugins>
     </build>

@@ -51,7 +51,9 @@ public class TeamDetailsServlet extends HttpServlet {
         String teamId = req.getParameter("teamId");
         String playerId = req.getParameter("playerId");
         try {
-            teamService.addPlayerToTeam(Long.parseLong(teamId), playerId);
+            // no player selected -> null, so the service throws the "select a player" message
+            Long parsedPlayerId = (playerId == null || playerId.isBlank()) ? null : Long.parseLong(playerId);
+            teamService.addPlayerToTeam(Long.parseLong(teamId), parsedPlayerId);
             resp.sendRedirect("/servlet/teamDetails?teamId=" + teamId);
         } catch (IllegalArgumentException e) {
             String message = URLEncoder.encode(String.valueOf(e.getMessage()), StandardCharsets.UTF_8);

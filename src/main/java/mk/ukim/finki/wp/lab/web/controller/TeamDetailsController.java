@@ -22,7 +22,7 @@ public class TeamDetailsController {
 
     @PostMapping("/teamDetails")
     public String addPlayerToTeam(@RequestParam Long teamId,
-                                  @RequestParam(required = false) String playerId) {
+                                  @RequestParam(required = false) Long playerId) {
         try {
             teamService.addPlayerToTeam(teamId, playerId);
             // POST-Redirect-GET

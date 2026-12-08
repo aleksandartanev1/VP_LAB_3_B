@@ -28,6 +28,9 @@
         .inline-form {
             display: inline;
         }
+        .filter-form {
+            margin-top: 15px;
+        }
     </style>
 </head>
 <body>
@@ -40,6 +43,19 @@
 
     <h2>All teams:</h2>
     <a href="/teams/team-form"><button type="button">Add new team</button></a>
+
+    <!-- filter teams by league (outside the team selection form) -->
+    <form action="/teams" method="GET" class="filter-form">
+        <label for="leagueId">League:</label>
+        <select id="leagueId" name="leagueId">
+            <option value="">All leagues</option>
+            <option th:each="league : ${leagues}"
+                    th:value="${league.id}"
+                    th:text="${league.name}"
+                    th:selected="${selectedLeagueId != null && selectedLeagueId == league.id}"></option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
 
     <!-- edit/delete buttons are outside the team selection form (HTML does not allow nested forms) -->
     <table>

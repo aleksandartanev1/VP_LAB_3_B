@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface PlayerService {
     List<Player> listPlayers();
-    Player findByPlayerId(String playerId);
+    Player findByPlayerId(Long playerId);
 }

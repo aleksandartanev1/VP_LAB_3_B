@@ -1,26 +1,43 @@
 package mk.ukim.finki.wp.lab.model;
 
-import lombok.AllArgsConstructor;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
 @Data
-@AllArgsConstructor
+@NoArgsConstructor
+@Entity
 public class Team {
-    Long id;
-    String name;
-    String city;
-    List<Player> players;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String city;
+
+    @ManyToOne
     private League league;
 
-    // Constructor used when creating a new team: the id is generated automatically
-    public Team(String name, String city, List<Player> players, League league) {
-        this.id = (long) (Math.random() * 1000);
+    @OneToMany(mappedBy = "team")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<Player> players = new ArrayList<>();
+
+
+    public Team(String name, String city, League league) {
         this.name = name;
         this.city = city;
-        this.players = players;
         this.league = league;
     }
 }

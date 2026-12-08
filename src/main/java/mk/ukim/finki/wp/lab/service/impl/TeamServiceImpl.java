@@ -8,8 +8,8 @@ import mk.ukim.finki.wp.lab.repository.PlayerRepository;
 import mk.ukim.finki.wp.lab.repository.TeamRepository;
 import mk.ukim.finki.wp.lab.service.TeamService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -28,7 +28,12 @@ public class TeamServiceImpl implements TeamService {
 
     @Override
     public List<Team> listTeams() {
-        return teamRepository.findall();
+        return teamRepository.findAll();
+    }
+
+    @Override
+    public List<Team> findAllByLeague(Long leagueId) {
+        return teamRepository.findAllByLeague_Id(leagueId);
     }
 
     @Override
@@ -37,19 +42,18 @@ public class TeamServiceImpl implements TeamService {
     }
 
     @Override
-    public Team addPlayerToTeam(Long teamId, String playerId) {
-        if (playerId == null || playerId.isBlank()) {
+    @Transactional
+    public Team addPlayerToTeam(Long teamId, Long playerId) {
+        if (playerId == null) {
             throw new IllegalArgumentException("Please select a player");
         }
         Team team = teamRepository.findById(teamId).orElseThrow(() -> new IllegalArgumentException("TEAM ID DOES NOT EXIST"));
         Player player = playerRepository.findByPlayerId(playerId).orElseThrow(() -> new IllegalArgumentException("PLAYER ID DOES NOT EXIST"));
 
-        teamRepository.findall().stream()
-                .filter(t -> t.getPlayers().contains(player))
-                .findFirst()
-                .ifPresent(t -> {
-                    throw new IllegalArgumentException("Player already plays for " + t.getName());
-                });
+
+        if (player.getTeam() != null) {
+            throw new IllegalArgumentException("Player already plays for " + player.getTeam().getName());
+        }
 
         boolean jerseyTaken = team.getPlayers().stream().anyMatch(p -> p.getJerseyNumber() == player.getJerseyNumber());
 
@@ -57,7 +61,9 @@ public class TeamServiceImpl implements TeamService {
             throw new IllegalArgumentException("Jersey number " + player.getJerseyNumber() + " is already taken in this team");
         }
 
+        player.setTeam(team);
         team.getPlayers().add(player);
+        playerRepository.save(player);
         return teamRepository.save(team);
     }
 
@@ -66,12 +72,8 @@ public class TeamServiceImpl implements TeamService {
         validate(name, city);
         League league = findLeague(leagueId);
 
-        Team team = new Team(name, city, new ArrayList<>(), league);
-        // make sure the generated id is not already used by another team
-        while (teamRepository.findById(team.getId()).isPresent()) {
-            team.setId((long) (Math.random() * 1000));
-        }
-        return teamRepository.save(team);
+
+        return teamRepository.save(new Team(name, city, league));
     }
 
     @Override
@@ -89,8 +91,16 @@ public class TeamServiceImpl implements TeamService {
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) {
-        teamRepository.deleteById(id);
+        teamRepository.findById(id).ifPresent(team -> {
+            for (Player player : team.getPlayers()) {
+                player.setTeam(null);
+                playerRepository.save(player);
+            }
+            team.getPlayers().clear();
+            teamRepository.delete(team);
+        });
     }
 
     private void validate(String name, String city) {

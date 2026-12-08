@@ -6,10 +6,10 @@ import org.springframework.boot.web.server.servlet.context.ServletComponentScan;
 
 @SpringBootApplication
 @ServletComponentScan
-public class Lab1BApplication {
+public class Lab3Application {
 
     public static void main(String[] args) {
-        SpringApplication.run(Lab1BApplication.class, args);
+        SpringApplication.run(Lab3Application.class, args);
     }
 
 }
